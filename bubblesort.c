@@ -8,8 +8,10 @@
 #include <stdlib.h>
 #include <time.h>
 #include <assert.h>
+#include <stdbool.h>
 #include <omp.h>
 
+#define MAX 100000
 
 void serial_bubblesort(int *array, long length);
 void parallel_bubblesort(int *array, long length);
@@ -118,13 +120,13 @@ int main(int argc, char **argv) {
 void serial_bubblesort(int *array, long length) {
     long j;
     int temp;
-    char changes = 1;
+    bool changes = true;
 
     while (changes) {
-        changes = 0;
+        changes = false;
         for (j = 0; j < length - 1; j++) {
             if (array[j] > array[j+1]) {
-                changes = 1;
+                changes = true;
                 temp = array[j];
                 array[j] = array[j+1];
                 array[j+1] = temp;
@@ -153,7 +155,7 @@ void parallel_bubblesort(int *array, long length) {
 void genRandomArray(int *array, long length) {
     long i;
     for (i = 0; i < length; i++) {
-        array[i] = (int)rand();
+        array[i] = (int)rand() % MAX;
     }
 }
 
